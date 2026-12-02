@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSO Login - Oroquieta City</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body.login-page {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        linear-gradient(135deg, rgba(5,20,39,.96), rgba(13,43,70,.88)),
+        url("background.jpg") center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    width: 1050px;
+    max-width: 100%;
+    min-height: 650px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 25px 70px rgba(0,0,0,.4);
+}
+
+/* LEFT PANEL */
+
+.left {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg,#091d35,#153b5c);
+    color: white;
+    padding: 55px 50px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.left::before,
+.left::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(219,185,119,.16);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.left::before {
+    width: 420px;
+    height: 420px;
+    right: -210px;
+    top: 100px;
+}
+
+.left::after {
+    width: 300px;
+    height: 300px;
+    right: -150px;
+    top: 160px;
+}
+
+.logo {
+    width: 95px;
+    height: 95px;
+    object-fit: contain;
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.rep {
+    color: #d7c39c;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.left h1 {
+    font-family: Georgia,serif;
+    font-size: 25px;
+    line-height: 1.4;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+}
+
+.gov {
+    color: #d7b878;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 10px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+}
+
+.dswd-box {
+    border-left: 3px solid #d5b16c;
+    padding: 18px 20px;
+    margin-top: 55px;
+    background: rgba(255,255,255,.055);
+    position: relative;
+    z-index: 1;
+}
+
+.dswd-box b {
+    font-family: Georgia,serif;
+    font-size: 27px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+}
+
+.official {
+    margin-top: 30px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #e0c58f;
+    position: relative;
+    z-index: 1;
+}
+
+.prepared {
+    margin-top: 55px;
+    border-left: 2px solid #d5b16c;
+    padding-left: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.prepared p {
+    color: #aebdca;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.prepared h3 {
+    font-family: Georgia,serif;
+    font-weight: 500;
+    font-size: 20px;
+    margin-top: 8px;
+}
+
+.left::selection {
+    background: #d5b16c;
+}
+
+/* RIGHT PANEL */
+
+.right {
+    background: #f8fafc;
+    color: #172d45;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 55px;
+}
+
+.right h2 {
+    font-family: Georgia,serif;
+    font-size: 38px;
+    color: #142c46;
+    margin-bottom: 10px;
+}
+
+.sub {
+    color: #788798;
+    font-size: 13px;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.right label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #354b63;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.input-box {
+    height: 55px;
+    border: 1px solid #dce3eb;
+    background: white;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    margin-bottom: 25px;
+    transition: .2s;
+}
+
+.input-box:focus-within {
+    border-color: #bd9554;
+    box-shadow: 0 0 0 3px rgba(189,149,84,.12);
+}
+
+.input-box span {
+    font-size: 19px;
+    margin-right: 13px;
+    color: #a17e48;
+}
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+    color: #263b50;
+}
+
+.input-box input::placeholder {
+    color: #a8b2be;
+}
+
+.toggle-password {
+    border: none;
+    background: none;
+    color: #a17e48;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.error {
+    color: #c0392b;
+    font-size: 12px;
+    min-height: 18px;
+    margin-bottom: 10px;
+}
+
+.signin {
+    width: 100%;
+    height: 55px;
+    background: #142f4d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.signin:hover {
+    background: #a47d43;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(20,47,77,.2);
+}
+
+.footer {
+    text-align: center;
+    margin-top: 35px;
+    font-size: 10px;
+    color: #929eab;
+    letter-spacing: .5px;
+}
+
+.security {
+    text-align: center;
+    font-size: 9px;
+    color: #8b98a7;
+    margin-top: 25px;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px) {
+    body.login-page {
+        padding: 15px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+    }
+
+    .left {
+        padding: 35px 30px;
+    }
+
+    .logo {
+        width: 75px;
+        height: 75px;
+    }
+
+    .left h1 {
+        font-size: 21px;
+    }
+
+    .dswd-box {
+        margin-top: 35px;
+    }
+
+    .dswd-box b {
+        font-size: 23px;
+    }
+
+    .prepared {
+        margin-top: 35px;
+    }
+
+    .right {
+        padding: 40px 30px;
+    }
+
+    .right h2 {
+        font-size: 32px;
+    }
+}
+
+@media(max-width:380px) {
+    .left {
+        padding: 25px 20px;
+    }
+
+    .right {
+        padding: 30px 20px;
+    }
+
+    .left h1 {
+        font-size: 18px;
+    }
+
+    .dswd-box b {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body class="login-page">
+
+<div class="container">
+
+    <!-- LEFT PANEL -->
+    <div class="left">
+
+        <div>
+            <img
+                src="logo.png"
+                alt="Provincial Seal"
+                class="logo"
+                onerror="this.style.display='none'"
+            >
+
+            <p class="rep">Republic of the Philippines</p>
+
+            <h1>
+                PROVINCE OF<br>
+                MISAMIS OCCIDENTAL
+            </h1>
+
+            <p class="gov">Office of the Governor</p>
+
+            <div class="dswd-box">
+                <b>
+                    HSO DATA<br>
+                    GUARANTEE LETTER<br>
+                    (OROQUIETA CITY)
+                </b>
+            </div>
+
+            <p class="official">
+                • OFFICIAL MANAGEMENT SYSTEM •
+            </p>
+        </div>
+
+        <div class="prepared">
+            <p>Prepared by:</p>
+            <h3>Lanch V. Bantilan</h3>
+        </div>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right">
+
+        <h2>Welcome Back</h2>
+
+        <p class="sub">
+            Login to continue to HSO System
+        </p>
+
+        <label for="username">Username</label>
+
+        <div class="input-box">
+            <span>👤</span>
+            <input
+                id="username"
+                type="text"
+                value="admin"
+                placeholder="Enter your username"
+                autocomplete="username"
+                required
+            >
+        </div>
+
+        <label for="password">Password</label>
+
+        <div class="input-box">
+            <span>🔒</span>
+            <input
+                id="password"
+                type="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+            <button
+                type="button"
+                class="toggle-password"
+                onclick="togglePassword()"
+            >SHOW</button>
+        </div>
+
+        <p id="error" class="error"></p>
+
+        <button
+            type="button"
+            class="signin"
+            onclick="doLogin()"
+        >
+            SIGN IN &nbsp; →
+        </button>
+
+        <p class="security">
+            🔒 SECURE ACCESS • AUTHORIZED PERSONNEL ONLY
+        </p>
+
+        <p class="footer">
+            HSO Oroquieta City - Authorized Personnel Only
+        </p>
+
+    </div>
+
+</div>
+
+<script src="login.js"></script>
+
+<script>
+function togglePassword() {
+    const password = document.getElementById("password");
+    const button = document.querySelector(".toggle-password");
+
+    if (password.type === "password") {
+        password.type = "text";
+        button.textContent = "HIDE";
+    } else {
+        password.type = "password";
+        button.textContent = "SHOW";
+    }
+}
+</script>
+
+</body>
+</html>

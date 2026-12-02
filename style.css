@@ -1,0 +1,549 @@
+
+/* =================================
+   HSO DASHBOARD - IMPROVED DESIGN
+================================= */
+
+body {
+  background: #F3EDE7 !important;
+  color: #333 !important;
+}
+
+.main {
+  background: #F3EDE7 !important;
+  min-height: 100vh;
+  padding: 25px !important;
+}
+
+/* =================================
+   DASHBOARD HEADER
+================================= */
+
+.header {
+  background: linear-gradient(135deg, #963D0C, #D96A20) !important;
+  color: white !important;
+  padding: 22px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 12px rgba(90, 40, 10, .15);
+  margin-bottom: 25px !important;
+}
+
+.header p {
+  color: #FFF1E5 !important;
+  margin: 4px 0 !important;
+}
+
+.header h1 {
+  color: white !important;
+  font-size: 21px !important;
+  font-weight: 800 !important;
+  margin-top: 8px !important;
+}
+
+/* =================================
+   SEARCH BOX
+================================= */
+
+#searchBox {
+  background: #FFF9F4;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #EBD5C4;
+  margin-bottom: 20px !important;
+}
+
+#searchInput {
+  width: 100% !important;
+  max-width: 450px !important;
+  background: white;
+  border: 1px solid #D6B49B !important;
+  outline: none;
+}
+
+#searchInput:focus {
+  border-color: #D96A20 !important;
+  box-shadow: 0 0 0 3px rgba(217,106,32,.12);
+}
+
+/* =================================
+   DASHBOARD TABLE
+================================= */
+
+#dashboard .table-container {
+  background: #FFFDFC;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 3px 12px rgba(70, 40, 20, .08);
+  border: 1px solid #E8D8CA;
+  overflow-x: auto;
+}
+
+#dashboard table {
+  background: #FFFDFC;
+  border-collapse: separate !important;
+  border-spacing: 0;
+  min-width: 1100px;
+  font-size: 13px;
+}
+
+#dashboard table thead th {
+  background: #A84713 !important;
+  color: white !important;
+  padding: 15px 10px !important;
+  font-weight: 700;
+  text-align: center;
+  border: none !important;
+  border-bottom: 3px solid #E58A4C !important;
+  white-space: nowrap;
+}
+
+#dashboard table thead th:first-child {
+  border-radius: 7px 0 0 0;
+}
+
+#dashboard table thead th:last-child {
+  border-radius: 0 7px 0 0;
+}
+
+#dashboard table tbody td {
+  padding: 12px 10px !important;
+  border-bottom: 1px solid #EDE1D7 !important;
+  border-left: none !important;
+  border-right: none !important;
+  color: #493629;
+  vertical-align: middle;
+}
+
+#dashboard table tbody tr:nth-child(even) {
+  background: #FFF0E4;
+}
+
+#dashboard table tbody tr:nth-child(odd) {
+  background: #FFFDFC;
+}
+
+#dashboard table tbody tr:hover {
+  background: #FCE0CA !important;
+  transition: background .2s ease;
+}
+
+/* AMOUNT COLUMNS */
+
+#dashboard table tbody td:nth-child(9),
+#dashboard table tbody td:nth-child(10),
+#dashboard table tbody td:nth-child(11) {
+  font-weight: 700;
+  color: #A84713;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ACTION BUTTONS */
+
+#dashboard table tbody button {
+  padding: 7px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 2px;
+  background: #FCE3D0;
+  transition: .2s;
+}
+
+#dashboard table tbody button:hover {
+  background: #E9A16F;
+}
+
+/* =================================
+   SIDEBAR
+================================= */
+
+.sidebar {
+  background: linear-gradient(180deg, #8F390C, #B94F14) !important;
+}
+
+.menu-btn {
+  border-radius: 7px !important;
+  margin: 5px 0 !important;
+  transition: .2s;
+}
+
+.menu-btn.active {
+  background: #F18A3B !important;
+  color: white !important;
+}
+
+/* =================================
+   ADD ENTRY
+================================= */
+
+.form-box {
+  background: #FFFDFC !important;
+  border: 1px solid #E8D8CA;
+  border-radius: 12px !important;
+  padding: 25px !important;
+  box-shadow: 0 4px 15px rgba(70, 40, 20, .08);
+}
+
+.form-box h2 {
+  color: #A84713;
+  margin-bottom: 25px;
+}
+
+.form-box input,
+.form-box select {
+  background: #FFFAF6 !important;
+  border: 1px solid #DDC5B3 !important;
+  border-radius: 7px !important;
+}
+
+.form-box input:focus,
+.form-box select:focus {
+  outline: none;
+  border-color: #D96A20 !important;
+}
+
+/* =================================
+   MONTHLY REPORT - SEPARATE STYLE
+================================= */
+
+#monthly {
+  width: 100%;
+}
+
+#monthly.hidden {
+  display: none !important;
+}
+
+#monthly .month-box {
+  width: 100%;
+  padding: 25px;
+  background: #FFFDFC !important;
+  border: 1px solid #E8D8CA;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 15px rgba(70, 40, 20, .07);
+}
+
+#monthly .month-box h2 {
+  color: #A84713;
+  margin-bottom: 20px;
+}
+
+#monthly .month-box h3 {
+  color: #9B4719;
+  background: #FFF0E4;
+  padding: 12px;
+  border-left: 5px solid #D96A20;
+  border-radius: 5px;
+}
+
+#monthly .month-box input {
+  padding: 10px;
+  border: 1px solid #DDC5B3;
+  border-radius: 7px;
+  background: #FFFAF6;
+  margin: 10px 0 20px;
+}
+
+#monthly .table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: #FFFDFC;
+  border: 1px solid #E8D8CA;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+#monthly table {
+  width: 100%;
+  min-width: 1000px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+#monthly table th {
+  background: #A84713 !important;
+  color: white !important;
+  padding: 12px 10px;
+  white-space: nowrap;
+}
+
+#monthly table td {
+  padding: 10px;
+  border-bottom: 1px solid #EDE1D7;
+}
+
+#monthly table tbody tr:nth-child(even) {
+  background: #FFF0E4;
+}
+
+/* =================================
+   WEEKLY REPORT - SEPARATE STYLE
+================================= */
+
+#weekly {
+  width: 100%;
+}
+
+#weekly.hidden {
+  display: none !important;
+}
+
+#weekly .weekly-box {
+  width: 100%;
+  padding: 25px;
+  background: #FFFDFC !important;
+  border: 1px solid #E8D8CA;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 15px rgba(70, 40, 20, .07);
+}
+
+#weekly .weekly-box h2 {
+  color: #A84713;
+  margin-bottom: 20px;
+}
+
+#weekly .weekly-box h3 {
+  color: #9B4719;
+}
+
+#weekly .weekly-box input {
+  display: block;
+  padding: 10px;
+  border: 1px solid #DDC5B3;
+  border-radius: 7px;
+  background: #FFFAF6;
+  margin: 10px 0 20px;
+}
+
+#weekly .weekly-box input:focus {
+  outline: none;
+  border-color: #D96A20;
+}
+
+#weekly .weekly-box .table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: #FFFDFC;
+  border: 1px solid #E8D8CA;
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 20px;
+}
+
+#weekly .weekly-box table {
+  width: 100%;
+  min-width: 1200px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+#weekly .weekly-box table th {
+  background: #A84713 !important;
+  color: white !important;
+  padding: 12px 10px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+#weekly .weekly-box table td {
+  padding: 10px;
+  border-bottom: 1px solid #EDE1D7;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#weekly .weekly-box table tbody tr:nth-child(even) {
+  background: #FFF0E4;
+}
+
+#weekly .weekly-box table tbody tr:hover {
+  background: #FCE0CA;
+}
+
+/* WEEKLY SUMMARY */
+
+#weekly .weekly-summary {
+  margin-top: 25px;
+  padding: 20px;
+  background: #FFF0E4;
+  border: 1px solid #EBD5C4;
+  border-radius: 10px;
+}
+
+#weekly .weekly-summary h3 {
+  color: #A84713;
+}
+
+#weekly .weekly-summary p {
+  margin: 12px 0;
+  color: #493629;
+}
+
+#weekly .weekly-summary strong {
+  color: #A84713;
+  font-weight: 800;
+}
+
+/* =================================
+   GENERAL BUTTONS
+================================= */
+
+button {
+  transition: .2s ease;
+  cursor: pointer;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media(max-width:768px) {
+  .main {
+    padding: 12px !important;
+  }
+
+  .header h1 {
+    font-size: 15px !important;
+  }
+
+  .header img {
+    width: 55px !important;
+    height: 55px !important;
+  }
+
+  #monthly .month-box,
+  #weekly .weekly-box {
+    padding: 15px;
+  }
+}
+
+/* =================================
+   PRINT WEEKLY REPORT
+================================= */
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #weekly,
+  #weekly * {
+    visibility: visible;
+  }
+
+  #weekly {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white !important;
+  }
+
+  #weekly .weekly-box {
+    box-shadow: none;
+    border: none;
+  }
+
+  #weekly button {
+    display: none !important;
+  }
+}
+
+/* =================================
+   PRINT MONTHLY REPORT
+================================= */
+
+@media print {
+  body.print-monthly * {
+    visibility: hidden;
+  }
+
+  body.print-monthly #monthly,
+  body.print-monthly #monthly * {
+    visibility: visible;
+  }
+
+  body.print-monthly #monthly {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  body.print-monthly #monthly button {
+    display: none !important;
+  }
+}
+/* ==============================
+   WEEKLY REPORT COLORED PRINT
+============================== */
+
+@media print {
+
+  body.print-weekly #weekly table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: fixed !important;
+    background: #fff !important;
+    color: #000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* ORANGE TABLE HEADER */
+  body.print-weekly #weekly thead th {
+    background-color: #C85A12 !important;
+    color: #ffffff !important;
+    border: 1px solid #000 !important;
+    font-weight: bold !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    padding: 6px 3px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* TABLE CONTENT */
+  body.print-weekly #weekly tbody td {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+    padding: 5px 3px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  /* ALTERNATE LIGHT ORANGE ROWS */
+  body.print-weekly #weekly tbody tr:nth-child(even) td {
+    background-color: #FFF1E6 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* WEEKLY SUMMARY */
+  body.print-weekly #weekly .weekly-summary {
+    background-color: #FFF1E6 !important;
+    border: 2px solid #C85A12 !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.print-weekly #weekly .weekly-summary * {
+    color: #000000 !important;
+    font-weight: bold !important;
+  }
+
+  body.print-weekly #weekly h2,
+  body.print-weekly #weekly h3 {
+    color: #000000 !important;
+    font-weight: bold !important;
+  }
+
+}

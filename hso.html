@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSO - Oroquieta City</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f2ef;
+  color: #333;
+}
+
+.hidden { display: none !important; }
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 100vh;
+  background: #873f19;
+  color: white;
+  padding: 22px 15px;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  box-shadow: 3px 0 12px rgba(0,0,0,.12);
+}
+
+.sidebar h2 {
+  text-align: center;
+  font-size: 19px;
+  margin: 5px 0 30px;
+  line-height: 1.5;
+}
+
+.sidebar h2 small {
+  font-size: 12px;
+  font-weight: normal;
+  color: #f5d9c7;
+}
+
+.menu-btn, .logout {
+  display: block;
+  width: 100%;
+  padding: 14px 15px;
+  margin-bottom: 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: white;
+  text-align: left;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.menu-btn:hover { background: #a95120; }
+
+.menu-btn.active {
+  background: #e87524;
+  font-weight: bold;
+}
+
+.sidebar-bottom { margin-top: auto; }
+
+.logout {
+  background: #682d14;
+  text-align: center;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.logout:hover { background: #54230f; }
+
+.main {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+  min-height: 100vh;
+  padding: 25px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  text-align: left;
+  margin-bottom: 18px;
+  padding: 15px;
+  background: #fffaf5;
+  border: 1px solid #e7c6aa;
+  border-radius: 8px;
+}
+
+.header img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.header h1 {
+  font-size: 20px;
+  color: #783b19;
+  margin: 8px 0;
+}
+
+.header p {
+  margin: 3px 0;
+  color: #555;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #e2e2e2;
+  text-align: left;
+  font-size: 13px;
+}
+
+th {
+  background: #a94f1d;
+  color: white;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(even) { background: #fff7f0; }
+tbody tr:hover { background: #ffead9; }
+
+td button {
+  padding: 6px 9px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 2px;
+}
+
+td button:first-child {
+  background: #e87524;
+  color: white;
+}
+
+td button:last-child {
+  background: #b83227;
+  color: white;
+}
+
+#searchInput {
+  padding: 11px;
+  width: 350px;
+  max-width: 90%;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+}
+
+#searchInput:focus { border-color: #c85a12; }
+
+.form-box {
+  max-width: 750px;
+  margin: 10px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.07);
+}
+
+.form-box h2 {
+  color: #873f19;
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+.form-box input, .form-box select {
+  width: 100%;
+  padding: 11px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+}
+
+.form-box input:focus, .form-box select:focus {
+  outline: none;
+  border-color: #c85a12;
+}
+
+.form-box label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #59321f;
+  font-size: 13px;
+}
+
+.form-box button, .month-box button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #c85a12;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  margin-right: 5px;
+}
+
+.form-box button:hover, .month-box button:hover {
+  background: #a94f1d;
+}
+
+.month-box {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+
+.month-box h2 {
+  color: #783b19;
+  margin-top: 5px;
+  margin-bottom: 20px;
+}
+
+.report-filter {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.report-filter label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.report-filter input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.report-info {
+  text-align: center;
+  margin: 20px 0;
+  line-height: 1.8;
+}
+
+.report-summary {
+  margin-top: 25px;
+  padding: 18px;
+  background: #fff7f0;
+  border: 1px solid #e7c6aa;
+  border-radius: 8px;
+  line-height: 1.8;
+}
+
+.report-summary h3 {
+  color: #873f19;
+  margin-top: 0;
+}
+
+.report-summary p { margin: 8px 0; }
+
+.report-summary .grand-total {
+  font-size: 18px;
+  color: #873f19;
+  border-top: 1px solid #e7c6aa;
+  padding-top: 12px;
+  margin-top: 15px;
+}
+
+.report-print-button {
+  text-align: center;
+  margin-top: 22px;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    padding: 15px;
+  }
+
+  .sidebar h2 { margin-bottom: 15px; }
+
+  .menu-btn, .logout {
+    text-align: center;
+    margin-bottom: 7px;
+  }
+
+  .sidebar-bottom { margin-top: 10px; }
+
+  .main {
+    margin-left: 0;
+    width: 100%;
+    padding: 12px;
+  }
+
+  .header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .header h1 { font-size: 17px; }
+  .form-box { padding: 18px; }
+  .month-box { padding: 12px; }
+}
+
+/* PRINT SETTINGS */
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  body { background: white !important; }
+
+  .sidebar, .no-print, button, #searchBox {
+    display: none !important;
+  }
+
+  .main {
+    margin: 0 !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+
+  .main > div { display: none !important; }
+
+  body.print-monthly #monthly,
+  body.print-weekly #weekly {
+    display: block !important;
+  }
+
+  .month-box {
+    display: block !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .report-filter input {
+    border: none !important;
+    font-weight: bold;
+  }
+
+  .table-container {
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: fixed !important;
+  }
+
+  th, td {
+    border: 1px solid black !important;
+    padding: 5px 3px !important;
+    overflow-wrap: anywhere !important;
+    color: black !important;
+    font-size: 9px !important;
+  }
+
+  th {
+    background: #C85A12 !important;
+    color: white !important;
+    font-weight: bold !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .report-summary {
+    background: white !important;
+    border: 1px solid black !important;
+    break-inside: avoid !important;
+  }
+
+  .report-summary h3,
+  .report-summary .grand-total {
+    color: black !important;
+  }
+
+  .header {
+    background: white !important;
+    border: 1px solid black !important;
+  }
+
+  body.print-weekly .main > * { display: none !important; }
+
+  body.print-weekly .main > #weekly {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body.print-weekly #weekly h2,
+  body.print-weekly #weekly h3 {
+    text-align: center !important;
+    color: black !important;
+  }
+
+  body.print-weekly #weekly table {
+    font-size: 7px !important;
+    margin-top: 12px !important;
+  }
+
+  body.print-weekly #weekly th,
+  body.print-weekly #weekly td {
+    text-align: center !important;
+    vertical-align: middle !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    line-height: 1.25 !important;
+    padding: 4px 2px !important;
+  }
+
+  body.print-weekly #weekly .weekly-summary {
+    width: 45% !important;
+    margin: 15px auto 0 !important;
+    padding: 10px !important;
+    font-size: 10px !important;
+    page-break-inside: avoid !important;
+  }
+
+  body.print-weekly #weekly tr,
+  body.print-monthly #monthly tr {
+    page-break-inside: avoid !important;
+  }
+
+  body.print-monthly #monthly table { font-size: 9px !important; }
+
+  body.print-monthly #monthly th,
+  body.print-monthly #monthly td {
+    text-align: center !important;
+    vertical-align: middle !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    line-height: 1.3 !important;
+  }
+
+  body.print-monthly #monthly tbody td {
+    background: white !important;
+    color: black !important;
+  }
+
+  body.print-monthly #monthly tbody tr:nth-child(even) td {
+    background: #FFF1E6 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+  <h2>
+    HSO - OROQUIETA
+    <br>
+    <small>Office of the Governor</small>
+  </h2>
+
+  <button class="menu-btn active" onclick="showPage('dashboard',this)">
+    📊 ALL RECORDS
+  </button>
+
+  <button class="menu-btn" onclick="showPage('add',this)">
+    ➕ Add Entry
+  </button>
+
+  <button class="menu-btn" onclick="showPage('monthly',this)">
+    📅 Monthly Report
+  </button>
+
+  <button class="menu-btn" onclick="showPage('weekly',this)">
+    📆 Weekly Report
+  </button>
+
+  <div class="sidebar-bottom">
+    <button class="logout"
+      onclick="sessionStorage.removeItem('hso_login');window.location.href='login.html'">
+      LOG OUT
+    </button>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- DASHBOARD -->
+
+  <div id="dashboard">
+
+    <div class="header">
+      <img src="logo.png" alt="HSO Logo">
+      <div>
+        <p>Republic of the Philippines</p>
+        <p>PROVINCE OF MISAMIS OCCIDENTAL</p>
+        <p>Office of the Governor</p>
+        <h1>HSO DATA GUARANTEE LETTER (OROQUIETA CITY)</h1>
+      </div>
+    </div>
+
+    <div id="searchBox" style="text-align:center;margin:15px 0;">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="🔍 Search client, patient, address..."
+        oninput="searchTable()"
+      >
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>NO</th>
+            <th>DATE</th>
+            <th>NAME OF CLIENT</th>
+            <th>NAME OF PATIENT</th>
+            <th>ADDRESS</th>
+            <th>ENDORSED BY</th>
+            <th>TYPE OF ASSISTANCE</th>
+            <th>NAME OF HOSPITAL/PHARMACY</th>
+            <th>AMOUNT LGU GRANTED</th>
+            <th>AMOUNT CONG. GRANTED</th>
+            <th>AMOUNT DSWD GRANTED GOV HSO FUNDS</th>
+            <th>AMOUNT PCSO GRANTED</th>
+            <th class="no-print">ACTION</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- ADD ENTRY -->
+
+  <div id="add" class="hidden">
+    <div class="form-box">
+
+      <h2 style="text-align:center" id="formTitle">+ Add Entry</h2>
+
+      <label for="fDate">DATE:</label>
+      <input id="fDate" type="date" required>
+
+      <label for="fName">NAME OF CLIENT:</label>
+      <input id="fName" type="text" placeholder="Ex: Juan Dela Cruz">
+
+      <label for="fPatientName">NAME OF PATIENT:</label>
+      <input id="fPatientName" type="text" placeholder="Ex: Maria Santos">
+
+      <label for="fAddress">ADDRESS:</label>
+      <input id="fAddress" type="text" placeholder="Ex: Poblacion, Oroquieta">
+
+      <label for="fEndorsedByName">ENDORSED BY:</label>
+      <input id="fEndorsedByName" type="text" placeholder="Ex: John Doe">
+
+      <label for="fType">TYPE OF ASSISTANCE:</label>
+      <select id="fType" required>
+        <option value="">-- Select Type of Assistance --</option>
+        <option value="Hospital Bill">Hospital Bill</option>
+        <option value="Medicine">Medicine</option>
+        <option value="Financial Assistance">Financial Assistance</option>
+        <option value="OPD">OPD</option>
+        <option value="PCSO">PCSO</option>
+      </select>
+
+      <label for="fHospital">NAME OF HOSPITAL/PHARMACY:</label>
+      <input id="fHospital" type="text" placeholder="Hospital or Pharmacy">
+
+      <label for="fAmountLGU">AMOUNT LGU GRANTED:</label>
+      <input id="fAmountLGU" type="number" min="0" step="0.01" placeholder="Ex: 5000">
+
+      <label for="fAmountAsenso">AMOUNT CONG. GRANTED:</label>
+      <input id="fAmountAsenso" type="number" min="0" step="0.01" placeholder="Ex: 5000">
+
+      <label for="fAmountDSWD">AMOUNT DSWD GRANTED GOV HSO FUNDS:</label>
+      <input id="fAmountDSWD" type="number" min="0" step="0.01" placeholder="Ex: 5000">
+
+      <label for="fAmountPCSO">AMOUNT PCSO GRANTED:</label>
+      <input id="fAmountPCSO" type="number" min="0" step="0.01" placeholder="Ex: 5000">
+
+      <button type="button" onclick="saveEntry()">SAVE ENTRY</button>
+
+      <button type="button" onclick="cancelEdit()" style="background:#777;">
+        CANCEL
+      </button>
+
+      <p id="msg" style="text-align:center;color:green;"></p>
+    </div>
+  </div>
+
+  <!-- MONTHLY REPORT -->
+
+  <div id="monthly" class="hidden">
+    <div class="month-box">
+
+      <h2 style="text-align:center;">MONTHLY REPORT</h2>
+
+      <div class="report-filter">
+        <label for="monthlyDate">SELECT MONTH:</label>
+        <input type="month" id="monthlyDate" onchange="renderMonthly()">
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>NO</th>
+              <th>DATE</th>
+              <th>NAME OF CLIENT</th>
+              <th>NAME OF PATIENT</th>
+              <th>ADDRESS</th>
+              <th>ENDORSED BY</th>
+              <th>TYPE</th>
+              <th>HOSPITAL/PHARMACY</th>
+              <th>AMOUNT LGU</th>
+              <th>AMOUNT CONG.</th>
+              <th>AMOUNT DSWD</th>
+              <th>AMOUNT PCSO</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyMonthlyGL"></tbody>
+        </table>
+      </div>
+
+      <div class="report-summary">
+        <h3>MONTHLY SUMMARY</h3>
+
+        <p>TOTAL RECORDS: <strong id="monthlyCount">0</strong> entries</p>
+        <p>AMOUNT LGU GRANTED: <strong id="monthlyLGU">₱0.00</strong></p>
+        <p>AMOUNT CONG. GRANTED: <strong id="monthlyAsenso">₱0.00</strong></p>
+        <p>AMOUNT DSWD GRANTED: <strong id="monthlyDSWD">₱0.00</strong></p>
+        <p>AMOUNT PCSO GRANTED: <strong id="monthlyPCSO">₱0.00</strong></p>
+
+        <h3 class="grand-total">
+          GRAND TOTAL: <strong id="monthlyTotal">₱0.00</strong>
+        </h3>
+      </div>
+
+      <div class="report-print-button">
+        <button onclick="printReport('monthly')" class="no-print">
+          🖨️ PRINT MONTHLY REPORT
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WEEKLY REPORT -->
+
+  <div id="weekly" class="hidden">
+    <div class="month-box">
+
+      <h2 style="text-align:center;">WEEKLY REPORT</h2>
+
+      <div class="report-filter">
+        <label for="weeklyDate">SELECT WEEK:</label>
+        <input type="week" id="weeklyDate" onchange="renderWeekly()">
+      </div>
+
+      <div class="report-info">
+        <h3>
+          WEEKLY RECORDS:
+          <span id="weeklyCount">0</span> entries
+        </h3>
+
+        <p>
+          COVERED DATES:
+          <strong id="weeklyStart"></strong>
+          TO
+          <strong id="weeklyEnd"></strong>
+        </p>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>NO</th>
+              <th>DATE</th>
+              <th>NAME OF CLIENT</th>
+              <th>NAME OF PATIENT</th>
+              <th>ADDRESS</th>
+              <th>ENDORSED BY</th>
+              <th>TYPE OF ASSISTANCE</th>
+              <th>NAME OF HOSPITAL/PHARMACY</th>
+              <th>AMOUNT LGU GRANTED</th>
+              <th>AMOUNT CONG. GRANTED</th>
+              <th>AMOUNT DSWD GRANTED GOV HSO FUNDS</th>
+              <th>AMOUNT PCSO GRANTED</th>
+              <th>TOTAL</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyWeekly"></tbody>
+        </table>
+      </div>
+
+      <div class="report-summary weekly-summary">
+        <h3>WEEKLY SUMMARY</h3>
+
+        <p>LGU TOTAL: <strong id="weeklyLGU">₱0.00</strong></p>
+        <p>CONG. TOTAL: <strong id="weeklyAsenso">₱0.00</strong></p>
+        <p>DSWD TOTAL: <strong id="weeklyDSWD">₱0.00</strong></p>
+        <p>PCSO TOTAL: <strong id="weeklyPCSO">₱0.00</strong></p>
+
+        <h3 class="grand-total">
+          GRAND TOTAL: <strong id="weeklyTotal">₱0.00</strong>
+        </h3>
+      </div>
+
+      <div class="report-print-button">
+        <button onclick="printReport('weekly')" class="no-print">
+          🖨️ PRINT WEEKLY REPORT
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+"use strict";
+
+let data = [];
+let editId = null;
+let searchTerm = "";
+
+// ==============================
+// BASIC HELPERS
+// ==============================
+
+function el(id) {
+  return document.getElementById(id);
+}
+
+function peso(value) {
+  return "₱" + Number(value || 0).toLocaleString("en-PH", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
+function getDate(record) {
+  return String(record.date || record.entry_date || "").slice(0, 10);
+}
+
+function getPatientName(record) {
+  return record.patientName || record.patient_name || "";
+}
+
+function getEndorsedBy(record) {
+  return record.endorsedBy || record.endorsed_by || "";
+}
+
+function getHospital(record) {
+  return record.hospital || "";
+}
+
+function amountLGU(record) {
+  return Number(record.amountLGU ?? record.amount_lgu ?? 0);
+}
+
+function amountAsenso(record) {
+  return Number(record.amountAsenso ?? record.amount_asenso ?? 0);
+}
+
+function amountDSWD(record) {
+  return Number(record.amountDSWD ?? record.amount_dswd ?? 0);
+}
+
+function amountPCSO(record) {
+  return Number(record.amountPCSO ?? record.amount_pcso ?? 0);
+}
+
+function totalAmount(record) {
+  return (
+    amountLGU(record) +
+    amountAsenso(record) +
+    amountDSWD(record) +
+    amountPCSO(record)
+  );
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char];
+  });
+}
+
+function getAmountValue(id) {
+  const input = el(id);
+
+  if (!input) return 0;
+
+  const value = input.value.trim();
+
+  if (value === "") return 0;
+
+  const number = Number(value);
+
+  return Number.isFinite(number) ? number : NaN;
+}
+
+// ==============================
+// SEARCH
+// ==============================
+
+function matchesSearch(record) {
+  if (!searchTerm) return true;
+
+  const all = [
+    record.name || "",
+    getPatientName(record),
+    record.address || "",
+    getEndorsedBy(record),
+    record.type || "",
+    getHospital(record),
+    getDate(record)
+  ].join(" ").toLowerCase();
+
+  return all.includes(searchTerm);
+}
+
+function searchTable() {
+  searchTerm = el("searchInput").value.toLowerCase().trim();
+  render();
+}
+
+// ==============================
+// LOAD DATA FROM API
+// ==============================
+
+async function loadData() {
+  const tbody = el("tbody");
+
+  try {
+    const response = await fetch("/api/entries", {
+      method: "GET",
+      headers: {
+        "Accept": "application/json"
+      }
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(errorText || "Unable to load records.");
+    }
+
+    const result = await response.json();
+
+    if (!Array.isArray(result)) {
+      throw new Error("Invalid API response. Expected an array.");
+    }
+
+    data = result;
+
+    render();
+    renderMonthly();
+    renderWeekly();
+
+  } catch (error) {
+    console.error("Load error:", error);
+
+    if (tbody) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="13" style="text-align:center;color:red;padding:20px;">
+            Unable to load records. Please check your server connection.
+            <br><br>
+            ${escapeHTML(error.message)}
+          </td>
+        </tr>
+      `;
+    }
+
+    alert(
+      "Unable to load records.\n\n" +
+      "Please make sure your HSO server is running.\n\n" +
+      error.message
+    );
+  }
+}
+
+// ==============================
+// PAGE NAVIGATION
+// ==============================
+
+function showPage(id, button) {
+  const pages = ["dashboard", "add", "monthly", "weekly"];
+
+  if (!pages.includes(id)) return;
+
+  pages.forEach(page => {
+    if (el(page)) {
+      el(page).classList.add("hidden");
+    }
+  });
+
+  el(id).classList.remove("hidden");
+
+  document.querySelectorAll(".menu-btn").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  if (button) {
+    button.classList.add("active");
+  }
+
+  if (id === "dashboard") render();
+  if (id === "monthly") renderMonthly();
+  if (id === "weekly") renderWeekly();
+}
+
+// ==============================
+// RESET FORM
+// ==============================
+
+function resetForm() {
+  [
+    "fDate",
+    "fName",
+    "fPatientName",
+    "fAddress",
+    "fEndorsedByName",
+    "fType",
+    "fHospital",
+    "fAmountLGU",
+    "fAmountAsenso",
+    "fAmountDSWD",
+    "fAmountPCSO"
+  ].forEach(id => {
+    if (el(id)) el(id).value = "";
+  });
+
+  editId = null;
+
+  if (el("formTitle")) {
+    el("formTitle").textContent = "+ Add Entry";
+  }
+
+  if (el("msg")) {
+    el("msg").textContent = "";
+  }
+}
+
+function cancelEdit() {
+  resetForm();
+
+  showPage(
+    "dashboard",
+    document.querySelector(".menu-btn")
+  );
+}
+
+// ==============================
+// SAVE OR UPDATE ENTRY
+// ==============================
+
+async function saveEntry() {
+  const date = el("fDate").value.trim();
+  const name = el("fName").value.trim();
+  const type = el("fType").value.trim();
+
+  // Date and Type of Assistance are required.
+  // Client and Patient names are optional.
+
+  if (!date) {
+    alert("Palihog pili ug Date.");
+    el("fDate").focus();
+    return;
+  }
+
+  if (!type) {
+    alert("Palihog pili ug Type of Assistance.");
+    el("fType").focus();
+    return;
+  }
+
+  const lgu = getAmountValue("fAmountLGU");
+  const asenso = getAmountValue("fAmountAsenso");
+  const dswd = getAmountValue("fAmountDSWD");
+  const pcso = getAmountValue("fAmountPCSO");
+
+  const amounts = [lgu, asenso, dswd, pcso];
+
+  if (amounts.some(amount => !Number.isFinite(amount))) {
+    alert("Invalid amount. Palihog i-check ang amount fields.");
+    return;
+  }
+
+  if (amounts.some(amount => amount < 0)) {
+    alert("Dili pwede negative ang amount!");
+    return;
+  }
+
+  const total = lgu + asenso + dswd + pcso;
+
+  const isEditing = editId !== null;
+  const currentEditId = editId;
+
+  const obj = {
+    date: date,
+    entry_date: date,
+    name: name,
+    patientName: el("fPatientName").value.trim(),
+    address: el("fAddress").value.trim(),
+    endorsedBy: el("fEndorsedByName").value.trim(),
+    type: type,
+    hospital: el("fHospital").value.trim(),
+
+    amountLGU: lgu,
+    amountAsenso: asenso,
+    amountDSWD: dswd,
+    amountPCSO: pcso,
+
+    amount: total
+  };
+
+  try {
+    const url = isEditing
+      ? "/api/entries/" + encodeURIComponent(currentEditId)
+      : "/api/entries";
+
+    const method = isEditing ? "PUT" : "POST";
+
+    const response = await fetch(url, {
+      method: method,
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify(obj)
+    });
+
+    const responseText = await response.text();
+
+    if (!response.ok) {
+      throw new Error(responseText || "Save failed.");
+    }
+
+    resetForm();
+
+    await loadData();
+
+    showPage(
+      "dashboard",
+      document.querySelector(".menu-btn")
+    );
+
+    alert(
+      isEditing
+        ? "Entry updated successfully!"
+        : "Entry saved successfully!"
+    );
+
+  } catch (error) {
+    console.error("Save error:", error);
+
+    alert(
+      "Dili na-save ang entry.\n\n" +
+      error.message
+    );
+  }
+}
+
+// ==============================
+// EDIT ENTRY
+// ==============================
+
+function editEntry(id) {
+  const record = data.find(item =>
+    String(item.id) === String(id)
+  );
+
+  if (!record) {
+    alert("Record not found!");
+    return;
+  }
+
+  editId = record.id;
+
+  el("fDate").value = getDate(record);
+  el("fName").value = record.name || "";
+  el("fPatientName").value = getPatientName(record);
+  el("fAddress").value = record.address || "";
+  el("fEndorsedByName").value = getEndorsedBy(record);
+  el("fType").value = record.type || "";
+  el("fHospital").value = getHospital(record);
+
+  el("fAmountLGU").value = amountLGU(record);
+  el("fAmountAsenso").value = amountAsenso(record);
+  el("fAmountDSWD").value = amountDSWD(record);
+  el("fAmountPCSO").value = amountPCSO(record);
+
+  el("formTitle").textContent = "✏️ Edit Entry";
+  el("msg").textContent = "";
+
+  showPage(
+    "add",
+    document.querySelectorAll(".menu-btn")[1]
+  );
+}
+
+// ==============================
+// DELETE ENTRY
+// ==============================
+
+async function delEntry(id) {
+  if (!confirm("Are you sure you want to delete this entry?")) {
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      "/api/entries/" + encodeURIComponent(id),
+      {
+        method: "DELETE"
+      }
+    );
+
+    const responseText = await response.text();
+
+    if (!response.ok) {
+      throw new Error(responseText || "Delete failed.");
+    }
+
+    await loadData();
+
+    alert("Entry successfully deleted!");
+
+  } catch (error) {
+    console.error("Delete error:", error);
+
+    alert(
+      "Unable to delete entry.\n\n" +
+      error.message
+    );
+  }
+}
+
+// ==============================
+// DASHBOARD TABLE
+// ==============================
+
+function render() {
+  const tbody = el("tbody");
+
+  if (!tbody) return;
+
+  const filtered = data.filter(matchesSearch);
+
+  tbody.innerHTML = filtered.map((record, index) => `
+    <tr>
+      <td>${index + 1}</td>
+      <td>${escapeHTML(getDate(record))}</td>
+      <td><b>${escapeHTML(record.name || "")}</b></td>
+      <td>${escapeHTML(getPatientName(record))}</td>
+      <td>${escapeHTML(record.address || "")}</td>
+      <td>${escapeHTML(getEndorsedBy(record))}</td>
+      <td>${escapeHTML(record.type || "")}</td>
+      <td>${escapeHTML(getHospital(record))}</td>
+      <td>${peso(amountLGU(record))}</td>
+      <td>${peso(amountAsenso(record))}</td>
+      <td>${peso(amountDSWD(record))}</td>
+      <td>${peso(amountPCSO(record))}</td>
+      <td class="no-print">
+        <button onclick="editEntry('${escapeHTML(record.id)}')">✏️</button>
+        <button onclick="delEntry('${escapeHTML(record.id)}')">🗑️</button>
+      </td>
+    </tr>
+  `).join("") || `
+    <tr>
+      <td colspan="13" style="text-align:center;padding:20px;">
+        No records found.
+      </td>
+    </tr>
+  `;
+}
+
+// ==============================
+// MONTHLY REPORT
+// ==============================
+
+function renderMonthly() {
+  const monthElement = el("monthlyDate");
+  const tbody = el("tbodyMonthlyGL");
+
+  if (!monthElement || !tbody) return;
+
+  let monthInput = monthElement.value;
+
+  if (!monthInput) {
+    const now = new Date();
+
+    monthInput =
+      now.getFullYear() + "-" +
+      String(now.getMonth() + 1).padStart(2, "0");
+
+    monthElement.value = monthInput;
+  }
+
+  const monthlyList = data.filter(record => {
+    return getDate(record).startsWith(monthInput);
+  });
+
+  monthlyList.sort((a, b) =>
+    getDate(a).localeCompare(getDate(b))
+  );
+
+  let lguTotal = 0;
+  let asensoTotal = 0;
+  let dswdTotal = 0;
+  let pcsoTotal = 0;
+  let grandTotal = 0;
+
+  monthlyList.forEach(record => {
+    lguTotal += amountLGU(record);
+    asensoTotal += amountAsenso(record);
+    dswdTotal += amountDSWD(record);
+    pcsoTotal += amountPCSO(record);
+    grandTotal += totalAmount(record);
+  });
+
+  tbody.innerHTML = monthlyList.map((record, index) => `
+    <tr>
+      <td>${index + 1}</td>
+      <td>${escapeHTML(getDate(record))}</td>
+      <td>${escapeHTML(record.name || "")}</td>
+      <td>${escapeHTML(getPatientName(record))}</td>
+      <td>${escapeHTML(record.address || "")}</td>
+      <td>${escapeHTML(getEndorsedBy(record))}</td>
+      <td>${escapeHTML(record.type || "")}</td>
+      <td>${escapeHTML(getHospital(record))}</td>
+      <td>${peso(amountLGU(record))}</td>
+      <td>${peso(amountAsenso(record))}</td>
+      <td>${peso(amountDSWD(record))}</td>
+      <td>${peso(amountPCSO(record))}</td>
+    </tr>
+  `).join("") || `
+    <tr>
+      <td colspan="12" style="text-align:center;padding:15px;">
+        No records for this month.
+      </td>
+    </tr>
+  `;
+
+  el("monthlyCount").textContent = monthlyList.length;
+  el("monthlyLGU").textContent = peso(lguTotal);
+  el("monthlyAsenso").textContent = peso(asensoTotal);
+  el("monthlyDSWD").textContent = peso(dswdTotal);
+  el("monthlyPCSO").textContent = peso(pcsoTotal);
+  el("monthlyTotal").textContent = peso(grandTotal);
+}
+
+// ==============================
+// ISO WEEK HELPERS
+// ==============================
+
+function getISOWeekStart(weekValue) {
+  const match = /^(\d{4})-W(\d{2})$/.exec(weekValue);
+
+  if (!match) return null;
+
+  const year = Number(match[1]);
+  const week = Number(match[2]);
+
+  if (week < 1 || week > 53) return null;
+
+  const jan4 = new Date(Date.UTC(year, 0, 4));
+  const day = jan4.getUTCDay() || 7;
+
+  const monday = new Date(jan4);
+
+  monday.setUTCDate(
+    jan4.getUTCDate() - day + 1 + (week - 1) * 7
+  );
+
+  return monday;
+}
+
+function formatISODate(date) {
+  return date.getUTCFullYear() + "-" +
+    String(date.getUTCMonth() + 1).padStart(2, "0") + "-" +
+    String(date.getUTCDate()).padStart(2, "0");
+}
+
+function formatDisplayDate(date) {
+  return date.toLocaleDateString("en-PH", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC"
+  });
+}
+
+function getCurrentISOWeek() {
+  const now = new Date();
+
+  const date = new Date(Date.UTC(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate()
+  ));
+
+  const day = date.getUTCDay() || 7;
+
+  date.setUTCDate(date.getUTCDate() + 4 - day);
+
+  const year = date.getUTCFullYear();
+  const yearStart = new Date(Date.UTC(year, 0, 1));
+
+  const week = Math.ceil(
+    (((date - yearStart) / 86400000) + 1) / 7
+  );
+
+  return year + "-W" + String(week).padStart(2, "0");
+}
+
+// ==============================
+// WEEKLY REPORT
+// ==============================
+
+function renderWeekly() {
+  const weekInput = el("weeklyDate");
+  const tbody = el("tbodyWeekly");
+
+  if (!weekInput || !tbody) return;
+
+  if (!weekInput.value) {
+    weekInput.value = getCurrentISOWeek();
+  }
+
+  const weekStart = getISOWeekStart(weekInput.value);
+
+  if (!weekStart) return;
+
+  const weekEnd = new Date(weekStart);
+  weekEnd.setUTCDate(weekEnd.getUTCDate() + 6);
+
+  const startString = formatISODate(weekStart);
+  const endString = formatISODate(weekEnd);
+
+  el("weeklyStart").textContent =
+    formatDisplayDate(weekStart);
+
+  el("weeklyEnd").textContent =
+    formatDisplayDate(weekEnd);
+
+  const weeklyList = data.filter(record => {
+    const recordDate = getDate(record);
+
+    return recordDate &&
+      recordDate >= startString &&
+      recordDate <= endString;
+  });
+
+  weeklyList.sort((a, b) =>
+    getDate(a).localeCompare(getDate(b))
+  );
+
+  let lguTotal = 0;
+  let asensoTotal = 0;
+  let dswdTotal = 0;
+  let pcsoTotal = 0;
+  let grandTotal = 0;
+
+  weeklyList.forEach(record => {
+    lguTotal += amountLGU(record);
+    asensoTotal += amountAsenso(record);
+    dswdTotal += amountDSWD(record);
+    pcsoTotal += amountPCSO(record);
+    grandTotal += totalAmount(record);
+  });
+
+  tbody.innerHTML = weeklyList.map((record, index) => `
+    <tr>
+      <td>${index + 1}</td>
+      <td>${escapeHTML(getDate(record))}</td>
+      <td><b>${escapeHTML(record.name || "")}</b></td>
+      <td>${escapeHTML(getPatientName(record))}</td>
+      <td>${escapeHTML(record.address || "")}</td>
+      <td>${escapeHTML(getEndorsedBy(record))}</td>
+      <td>${escapeHTML(record.type || "")}</td>
+      <td>${escapeHTML(getHospital(record))}</td>
+      <td>${peso(amountLGU(record))}</td>
+      <td>${peso(amountAsenso(record))}</td>
+      <td>${peso(amountDSWD(record))}</td>
+      <td>${peso(amountPCSO(record))}</td>
+      <td><strong>${peso(totalAmount(record))}</strong></td>
+    </tr>
+  `).join("") || `
+    <tr>
+      <td colspan="13" style="text-align:center;padding:18px;">
+        No records for this week.
+      </td>
+    </tr>
+  `;
+
+  el("weeklyCount").textContent = weeklyList.length;
+  el("weeklyLGU").textContent = peso(lguTotal);
+  el("weeklyAsenso").textContent = peso(asensoTotal);
+  el("weeklyDSWD").textContent = peso(dswdTotal);
+  el("weeklyPCSO").textContent = peso(pcsoTotal);
+  el("weeklyTotal").textContent = peso(grandTotal);
+}
+
+// ==============================
+// PRINT SELECTED REPORT ONLY
+// ==============================
+
+function printReport(report) {
+  if (report !== "monthly" && report !== "weekly") {
+    return;
+  }
+
+  if (report === "monthly") {
+    renderMonthly();
+  }
+
+  if (report === "weekly") {
+    renderWeekly();
+  }
+
+  document.body.classList.remove(
+    "print-monthly",
+    "print-weekly"
+  );
+
+  document.body.classList.add("print-" + report);
+
+  window.print();
+}
+
+window.addEventListener("afterprint", function() {
+  document.body.classList.remove(
+    "print-monthly",
+    "print-weekly"
+  );
+});
+
+// ==============================
+// INITIALIZE SYSTEM
+// ==============================
+
+document.addEventListener("DOMContentLoaded", function() {
+  renderMonthly();
+  renderWeekly();
+  loadData();
+});
+</script>
+
+</body>
+</html>
