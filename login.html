@@ -37,8 +37,6 @@ body.login-page {
     box-shadow: 0 25px 70px rgba(0,0,0,.4);
 }
 
-/* LEFT PANEL */
-
 .left {
     position: relative;
     overflow: hidden;
@@ -162,8 +160,6 @@ body.login-page {
     background: #d5b16c;
 }
 
-/* RIGHT PANEL */
-
 .right {
     background: #f8fafc;
     color: #172d45;
@@ -242,6 +238,7 @@ body.login-page {
     font-weight: bold;
     letter-spacing: 1px;
     cursor: pointer;
+    padding: 10px;
 }
 
 .error {
@@ -271,6 +268,12 @@ body.login-page {
     box-shadow: 0 8px 20px rgba(20,47,77,.2);
 }
 
+.signin:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+}
+
 .footer {
     text-align: center;
     margin-top: 35px;
@@ -286,8 +289,6 @@ body.login-page {
     margin-top: 25px;
     letter-spacing: 1px;
 }
-
-/* RESPONSIVE */
 
 @media(max-width:768px) {
     body.login-page {
@@ -351,18 +352,20 @@ body.login-page {
     }
 }
 </style>
+
+<script src="/login.js" defer
+onerror="window.loginScriptFailed = true;"></script>
+
 </head>
 
 <body class="login-page">
 
 <div class="container">
 
-    <!-- LEFT PANEL -->
     <div class="left">
-
         <div>
             <img
-                src="logo.png"
+                src="/logo.png"
                 alt="Provincial Seal"
                 class="logo"
                 onerror="this.style.display='none'"
@@ -394,10 +397,8 @@ body.login-page {
             <p>Prepared by:</p>
             <h3>Lanch V. Bantilan</h3>
         </div>
-
     </div>
 
-    <!-- RIGHT PANEL -->
     <div class="right">
 
         <h2>Welcome Back</h2>
@@ -424,6 +425,7 @@ body.login-page {
 
         <div class="input-box">
             <span>🔒</span>
+
             <input
                 id="password"
                 type="password"
@@ -431,19 +433,20 @@ body.login-page {
                 autocomplete="current-password"
                 required
             >
+
             <button
                 type="button"
                 class="toggle-password"
-                onclick="togglePassword()"
+                id="togglePassword"
             >SHOW</button>
         </div>
 
-        <p id="error" class="error"></p>
+        <p id="error" class="error" role="alert"></p>
 
         <button
             type="button"
             class="signin"
-            onclick="doLogin()"
+            id="loginButton"
         >
             SIGN IN &nbsp; →
         </button>
@@ -460,21 +463,59 @@ body.login-page {
 
 </div>
 
-<script src="login.js"></script>
-
 <script>
-function togglePassword() {
-    const password = document.getElementById("password");
-    const button = document.querySelector(".toggle-password");
+document.addEventListener("DOMContentLoaded", function () {
 
-    if (password.type === "password") {
-        password.type = "text";
-        button.textContent = "HIDE";
-    } else {
-        password.type = "password";
-        button.textContent = "SHOW";
-    }
-}
+    const password = document.getElementById("password");
+    const toggleButton = document.getElementById("togglePassword");
+    const loginButton = document.getElementById("loginButton");
+    const error = document.getElementById("error");
+    const username = document.getElementById("username");
+
+    // SHOW / HIDE PASSWORD
+    toggleButton.addEventListener("click", function () {
+
+        if (password.type === "password") {
+            password.type = "text";
+            toggleButton.textContent = "HIDE";
+        } else {
+            password.type = "password";
+            toggleButton.textContent = "SHOW";
+        }
+
+    });
+
+    // LOGIN BUTTON
+    loginButton.addEventListener("click", function () {
+
+        if (typeof window.doLogin === "function") {
+            window.doLogin();
+        } else {
+            error.textContent =
+                "Login script failed to load. Please refresh the page.";
+
+            console.error(
+                "doLogin is not defined. Check http://localhost:3000/login.js"
+            );
+        }
+
+    });
+
+    // ENTER KEY ON PASSWORD
+    password.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            loginButton.click();
+        }
+    });
+
+    // ENTER KEY ON USERNAME
+    username.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            password.focus();
+        }
+    });
+
+});
 </script>
 
 </body>
