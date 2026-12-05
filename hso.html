@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -228,6 +229,11 @@ td button:last-child {
   background: #a94f1d;
 }
 
+.form-box button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
 .month-box {
   background: white;
   padding: 22px;
@@ -351,9 +357,13 @@ td button:last-child {
 
   .main > div { display: none !important; }
 
-  body.print-monthly #monthly,
-  body.print-weekly #weekly {
+  body.print-daily .main > #daily,
+  body.print-monthly .main > #monthly,
+  body.print-weekly .main > #weekly {
     display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
 
   .month-box {
@@ -411,15 +421,10 @@ td button:last-child {
     border: 1px solid black !important;
   }
 
-  body.print-weekly .main > * { display: none !important; }
-
-  body.print-weekly .main > #weekly {
-    display: block !important;
-    width: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-
+  body.print-daily #daily h2,
+  body.print-daily #daily h3,
+  body.print-monthly #monthly h2,
+  body.print-monthly #monthly h3,
   body.print-weekly #weekly h2,
   body.print-weekly #weekly h3 {
     text-align: center !important;
@@ -446,11 +451,11 @@ td button:last-child {
     margin: 15px auto 0 !important;
     padding: 10px !important;
     font-size: 10px !important;
-    page-break-inside: avoid !important;
   }
 
   body.print-weekly #weekly tr,
-  body.print-monthly #monthly tr {
+  body.print-monthly #monthly tr,
+  body.print-daily #daily tr {
     page-break-inside: avoid !important;
   }
 
@@ -498,6 +503,10 @@ td button:last-child {
     ➕ Add Entry
   </button>
 
+  <button class="menu-btn" onclick="showPage('daily',this)">
+    📋 Daily Report
+  </button>
+
   <button class="menu-btn" onclick="showPage('monthly',this)">
     📅 Monthly Report
   </button>
@@ -507,8 +516,7 @@ td button:last-child {
   </button>
 
   <div class="sidebar-bottom">
-    <button class="logout"
-      onclick="sessionStorage.removeItem('hso_login');window.location.href='login.html'">
+    <button class="logout" onclick="window.location.href='/api/logout'">
       LOG OUT
     </button>
   </div>
@@ -553,7 +561,7 @@ td button:last-child {
             <th>NAME OF HOSPITAL/PHARMACY</th>
             <th>AMOUNT LGU GRANTED</th>
             <th>AMOUNT CONG. GRANTED</th>
-            <th>AMOUNT DSWD GRANTED GOV HSO FUNDS</th>
+            <th>AMOUNT HSO GRANTED</th>
             <th>AMOUNT PCSO GRANTED</th>
             <th class="no-print">ACTION</th>
           </tr>
@@ -605,19 +613,89 @@ td button:last-child {
       <label for="fAmountAsenso">AMOUNT CONG. GRANTED:</label>
       <input id="fAmountAsenso" type="number" min="0" step="0.01" placeholder="Ex: 5000">
 
-      <label for="fAmountDSWD">AMOUNT DSWD GRANTED GOV HSO FUNDS:</label>
-      <input id="fAmountDSWD" type="number" min="0" step="0.01" placeholder="Ex: 5000">
+      <label for="fAmountHSO">AMOUNT HSO GRANTED:</label>
+      <input id="fAmountHSO" type="number" min="0" step="0.01" placeholder="Ex: 5000">
 
       <label for="fAmountPCSO">AMOUNT PCSO GRANTED:</label>
       <input id="fAmountPCSO" type="number" min="0" step="0.01" placeholder="Ex: 5000">
 
-      <button type="button" onclick="saveEntry()">SAVE ENTRY</button>
+      <button type="button" id="saveButton" onclick="saveEntry()">SAVE ENTRY</button>
 
       <button type="button" onclick="cancelEdit()" style="background:#777;">
         CANCEL
       </button>
 
       <p id="msg" style="text-align:center;color:green;"></p>
+    </div>
+  </div>
+
+  <!-- DAILY REPORT -->
+
+  <div id="daily" class="hidden">
+    <div class="month-box">
+
+      <h2 style="text-align:center;">DAILY REPORT</h2>
+
+      <div class="report-filter">
+        <label for="dailyDate">SELECT DATE:</label>
+        <input type="date" id="dailyDate" onchange="renderDaily()">
+      </div>
+
+      <div class="report-info">
+        <h3>
+          DAILY RECORDS:
+          <span id="dailyCount">0</span> entries
+        </h3>
+
+        <p>
+          REPORT DATE:
+          <strong id="dailySelectedDate"></strong>
+        </p>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>NO</th>
+              <th>DATE</th>
+              <th>NAME OF CLIENT</th>
+              <th>NAME OF PATIENT</th>
+              <th>ADDRESS</th>
+              <th>ENDORSED BY</th>
+              <th>TYPE OF ASSISTANCE</th>
+              <th>NAME OF HOSPITAL/PHARMACY</th>
+              <th>AMOUNT LGU</th>
+              <th>AMOUNT CONG.</th>
+              <th>AMOUNT HSO</th>
+              <th>AMOUNT PCSO</th>
+              <th>TOTAL</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyDaily"></tbody>
+        </table>
+      </div>
+
+      <div class="report-summary">
+        <h3>DAILY SUMMARY</h3>
+
+        <p>TOTAL RECORDS: <strong id="dailyCountSummary">0</strong> entries</p>
+        <p>AMOUNT LGU GRANTED: <strong id="dailyLGU">₱0.00</strong></p>
+        <p>AMOUNT CONG. GRANTED: <strong id="dailyAsenso">₱0.00</strong></p>
+        <p>AMOUNT HSO GRANTED: <strong id="dailyHSO">₱0.00</strong></p>
+        <p>AMOUNT PCSO GRANTED: <strong id="dailyPCSO">₱0.00</strong></p>
+
+        <h3 class="grand-total">
+          GRAND TOTAL: <strong id="dailyTotal">₱0.00</strong>
+        </h3>
+      </div>
+
+      <div class="report-print-button">
+        <button onclick="printReport('daily')" class="no-print">
+          🖨️ PRINT DAILY REPORT
+        </button>
+      </div>
+
     </div>
   </div>
 
@@ -647,7 +725,7 @@ td button:last-child {
               <th>HOSPITAL/PHARMACY</th>
               <th>AMOUNT LGU</th>
               <th>AMOUNT CONG.</th>
-              <th>AMOUNT DSWD</th>
+              <th>AMOUNT HSO</th>
               <th>AMOUNT PCSO</th>
             </tr>
           </thead>
@@ -661,7 +739,7 @@ td button:last-child {
         <p>TOTAL RECORDS: <strong id="monthlyCount">0</strong> entries</p>
         <p>AMOUNT LGU GRANTED: <strong id="monthlyLGU">₱0.00</strong></p>
         <p>AMOUNT CONG. GRANTED: <strong id="monthlyAsenso">₱0.00</strong></p>
-        <p>AMOUNT DSWD GRANTED: <strong id="monthlyDSWD">₱0.00</strong></p>
+        <p>AMOUNT HSO GRANTED: <strong id="monthlyHSO">₱0.00</strong></p>
         <p>AMOUNT PCSO GRANTED: <strong id="monthlyPCSO">₱0.00</strong></p>
 
         <h3 class="grand-total">
@@ -718,7 +796,7 @@ td button:last-child {
               <th>NAME OF HOSPITAL/PHARMACY</th>
               <th>AMOUNT LGU GRANTED</th>
               <th>AMOUNT CONG. GRANTED</th>
-              <th>AMOUNT DSWD GRANTED GOV HSO FUNDS</th>
+              <th>AMOUNT HSO GRANTED</th>
               <th>AMOUNT PCSO GRANTED</th>
               <th>TOTAL</th>
             </tr>
@@ -732,7 +810,7 @@ td button:last-child {
 
         <p>LGU TOTAL: <strong id="weeklyLGU">₱0.00</strong></p>
         <p>CONG. TOTAL: <strong id="weeklyAsenso">₱0.00</strong></p>
-        <p>DSWD TOTAL: <strong id="weeklyDSWD">₱0.00</strong></p>
+        <p>HSO TOTAL: <strong id="weeklyHSO">₱0.00</strong></p>
         <p>PCSO TOTAL: <strong id="weeklyPCSO">₱0.00</strong></p>
 
         <h3 class="grand-total">
@@ -757,6 +835,7 @@ td button:last-child {
 let data = [];
 let editId = null;
 let searchTerm = "";
+let isSaving = false;
 
 // ==============================
 // BASIC HELPERS
@@ -767,7 +846,9 @@ function el(id) {
 }
 
 function peso(value) {
-  return "₱" + Number(value || 0).toLocaleString("en-PH", {
+  const number = Number(value || 0);
+
+  return "₱" + (Number.isFinite(number) ? number : 0).toLocaleString("en-PH", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2
   });
@@ -790,26 +871,36 @@ function getHospital(record) {
 }
 
 function amountLGU(record) {
-  return Number(record.amountLGU ?? record.amount_lgu ?? 0);
+  return Number(record.amountLGU ?? record.amount_lgu ?? 0) || 0;
 }
 
 function amountAsenso(record) {
-  return Number(record.amountAsenso ?? record.amount_asenso ?? 0);
+  return Number(record.amountAsenso ?? record.amount_asenso ?? 0) || 0;
 }
 
-function amountDSWD(record) {
-  return Number(record.amountDSWD ?? record.amount_dswd ?? 0);
+/*
+  HSO DISPLAY / FRONTEND FUNCTION
+
+  IMPORTANT:
+  The existing Supabase database fields remain:
+  amountDSWD and amount_dswd.
+
+  This keeps old records compatible.
+*/
+
+function amountHSO(record) {
+  return Number(record.amountDSWD ?? record.amount_dswd ?? 0) || 0;
 }
 
 function amountPCSO(record) {
-  return Number(record.amountPCSO ?? record.amount_pcso ?? 0);
+  return Number(record.amountPCSO ?? record.amount_pcso ?? 0) || 0;
 }
 
 function totalAmount(record) {
   return (
     amountLGU(record) +
     amountAsenso(record) +
-    amountDSWD(record) +
+    amountHSO(record) +
     amountPCSO(record)
   );
 }
@@ -840,6 +931,10 @@ function getAmountValue(id) {
   return Number.isFinite(number) ? number : NaN;
 }
 
+function getRecordId(record) {
+  return String(record.id ?? record.record_id ?? "");
+}
+
 // ==============================
 // SEARCH
 // ==============================
@@ -861,7 +956,11 @@ function matchesSearch(record) {
 }
 
 function searchTable() {
-  searchTerm = el("searchInput").value.toLowerCase().trim();
+  const input = el("searchInput");
+
+  if (!input) return;
+
+  searchTerm = input.value.toLowerCase().trim();
   render();
 }
 
@@ -877,15 +976,26 @@ async function loadData() {
       method: "GET",
       headers: {
         "Accept": "application/json"
-      }
+      },
+      credentials: "same-origin"
     });
 
+    const responseText = await response.text();
+
     if (!response.ok) {
-      const errorText = await response.text();
-      throw new Error(errorText || "Unable to load records.");
+      throw new Error(
+        "HTTP " + response.status + ": " +
+        (responseText || "Unable to load records.")
+      );
     }
 
-    const result = await response.json();
+    let result;
+
+    try {
+      result = JSON.parse(responseText);
+    } catch (_) {
+      throw new Error("Server returned invalid JSON: " + responseText);
+    }
 
     if (!Array.isArray(result)) {
       throw new Error("Invalid API response. Expected an array.");
@@ -894,8 +1004,11 @@ async function loadData() {
     data = result;
 
     render();
+    renderDaily();
     renderMonthly();
     renderWeekly();
+
+    return true;
 
   } catch (error) {
     console.error("Load error:", error);
@@ -912,11 +1025,7 @@ async function loadData() {
       `;
     }
 
-    alert(
-      "Unable to load records.\n\n" +
-      "Please make sure your HSO server is running.\n\n" +
-      error.message
-    );
+    return false;
   }
 }
 
@@ -925,7 +1034,7 @@ async function loadData() {
 // ==============================
 
 function showPage(id, button) {
-  const pages = ["dashboard", "add", "monthly", "weekly"];
+  const pages = ["dashboard", "add", "daily", "monthly", "weekly"];
 
   if (!pages.includes(id)) return;
 
@@ -946,6 +1055,7 @@ function showPage(id, button) {
   }
 
   if (id === "dashboard") render();
+  if (id === "daily") renderDaily();
   if (id === "monthly") renderMonthly();
   if (id === "weekly") renderWeekly();
 }
@@ -965,7 +1075,7 @@ function resetForm() {
     "fHospital",
     "fAmountLGU",
     "fAmountAsenso",
-    "fAmountDSWD",
+    "fAmountHSO",
     "fAmountPCSO"
   ].forEach(id => {
     if (el(id)) el(id).value = "";
@@ -983,6 +1093,8 @@ function resetForm() {
 }
 
 function cancelEdit() {
+  if (isSaving) return;
+
   resetForm();
 
   showPage(
@@ -996,31 +1108,44 @@ function cancelEdit() {
 // ==============================
 
 async function saveEntry() {
-  const date = el("fDate").value.trim();
-  const name = el("fName").value.trim();
-  const type = el("fType").value.trim();
+  if (isSaving) return;
 
-  // Date and Type of Assistance are required.
-  // Client and Patient names are optional.
+  const dateElement = el("fDate");
+  const nameElement = el("fName");
+  const typeElement = el("fType");
+
+  if (!dateElement || !nameElement || !typeElement) {
+    alert("Form error: Missing required form elements.");
+    console.error("Missing form elements:", {
+      date: !!dateElement,
+      name: !!nameElement,
+      type: !!typeElement
+    });
+    return;
+  }
+
+  const date = dateElement.value.trim();
+  const name = nameElement.value.trim();
+  const type = typeElement.value.trim();
 
   if (!date) {
     alert("Palihog pili ug Date.");
-    el("fDate").focus();
+    dateElement.focus();
     return;
   }
 
   if (!type) {
     alert("Palihog pili ug Type of Assistance.");
-    el("fType").focus();
+    typeElement.focus();
     return;
   }
 
   const lgu = getAmountValue("fAmountLGU");
   const asenso = getAmountValue("fAmountAsenso");
-  const dswd = getAmountValue("fAmountDSWD");
+  const hso = getAmountValue("fAmountHSO");
   const pcso = getAmountValue("fAmountPCSO");
 
-  const amounts = [lgu, asenso, dswd, pcso];
+  const amounts = [lgu, asenso, hso, pcso];
 
   if (amounts.some(amount => !Number.isFinite(amount))) {
     alert("Invalid amount. Palihog i-check ang amount fields.");
@@ -1032,30 +1157,65 @@ async function saveEntry() {
     return;
   }
 
-  const total = lgu + asenso + dswd + pcso;
+  const total = lgu + asenso + hso + pcso;
 
   const isEditing = editId !== null;
   const currentEditId = editId;
 
+  const patientName = el("fPatientName")?.value.trim() || "";
+  const address = el("fAddress")?.value.trim() || "";
+  const endorsedBy = el("fEndorsedByName")?.value.trim() || "";
+  const hospital = el("fHospital")?.value.trim() || "";
+
   const obj = {
-    date: date,
+    date,
     entry_date: date,
-    name: name,
-    patientName: el("fPatientName").value.trim(),
-    address: el("fAddress").value.trim(),
-    endorsedBy: el("fEndorsedByName").value.trim(),
-    type: type,
-    hospital: el("fHospital").value.trim(),
+
+    name,
+
+    patientName,
+    patient_name: patientName,
+
+    address,
+
+    endorsedBy,
+    endorsed_by: endorsedBy,
+
+    type,
+    hospital,
 
     amountLGU: lgu,
+    amount_lgu: lgu,
+
     amountAsenso: asenso,
-    amountDSWD: dswd,
+    amount_asenso: asenso,
+
+    /*
+      Keep the existing database/API field names.
+      Do not rename these unless the backend and
+      Supabase table are updated together.
+    */
+    amountDSWD: hso,
+    amount_dswd: hso,
+
     amountPCSO: pcso,
+    amount_pcso: pcso,
 
     amount: total
   };
 
+  const saveButton = el("saveButton");
+
   try {
+    isSaving = true;
+
+    if (saveButton) {
+      saveButton.disabled = true;
+      saveButton.textContent = "SAVING...";
+    }
+
+    console.log("DATA BEING SENT:", obj);
+
     const url = isEditing
       ? "/api/entries/" + encodeURIComponent(currentEditId)
       : "/api/entries";
@@ -1063,7 +1223,8 @@ async function saveEntry() {
     const method = isEditing ? "PUT" : "POST";
 
     const response = await fetch(url, {
-      method: method,
+      method,
+      credentials: "same-origin",
       headers: {
         "Content-Type": "application/json",
         "Accept": "application/json"
@@ -1073,18 +1234,44 @@ async function saveEntry() {
 
     const responseText = await response.text();
 
+    console.log("SAVE RESPONSE STATUS:", response.status);
+    console.log("SAVE RESPONSE BODY:", responseText);
+
     if (!response.ok) {
-      throw new Error(responseText || "Save failed.");
+      let message = responseText;
+
+      try {
+        const errorData = JSON.parse(responseText);
+        message =
+          errorData.error ||
+          errorData.message ||
+          responseText;
+      } catch (_) {
+        // Keep the original response text.
+      }
+
+      throw new Error(
+        "HTTP " + response.status + ": " +
+        (message || "Server rejected the request.")
+      );
     }
 
     resetForm();
 
-    await loadData();
+    const loaded = await loadData();
 
     showPage(
       "dashboard",
       document.querySelector(".menu-btn")
     );
+
+    if (!loaded) {
+      alert(
+        "The server accepted the save, but the records could not be refreshed.\n\n" +
+        "Please reload the page and check if the entry exists before trying to save again."
+      );
+      return;
+    }
 
     alert(
       isEditing
@@ -1093,12 +1280,21 @@ async function saveEntry() {
     );
 
   } catch (error) {
-    console.error("Save error:", error);
+    console.error("SAVE ERROR DETAILS:", error);
 
     alert(
-      "Dili na-save ang entry.\n\n" +
-      error.message
+      "DILI NA-SAVE ANG ENTRY!\n\n" +
+      (error.message || String(error)) +
+      "\n\nPlease check the browser Console and server logs."
     );
+
+  } finally {
+    isSaving = false;
+
+    if (saveButton) {
+      saveButton.disabled = false;
+      saveButton.textContent = "SAVE ENTRY";
+    }
   }
 }
 
@@ -1108,7 +1304,7 @@ async function saveEntry() {
 
 function editEntry(id) {
   const record = data.find(item =>
-    String(item.id) === String(id)
+    getRecordId(item) === String(id)
   );
 
   if (!record) {
@@ -1116,7 +1312,7 @@ function editEntry(id) {
     return;
   }
 
-  editId = record.id;
+  editId = record.id ?? record.record_id;
 
   el("fDate").value = getDate(record);
   el("fName").value = record.name || "";
@@ -1128,7 +1324,7 @@ function editEntry(id) {
 
   el("fAmountLGU").value = amountLGU(record);
   el("fAmountAsenso").value = amountAsenso(record);
-  el("fAmountDSWD").value = amountDSWD(record);
+  el("fAmountHSO").value = amountHSO(record);
   el("fAmountPCSO").value = amountPCSO(record);
 
   el("formTitle").textContent = "✏️ Edit Entry";
@@ -1153,17 +1349,29 @@ async function delEntry(id) {
     const response = await fetch(
       "/api/entries/" + encodeURIComponent(id),
       {
-        method: "DELETE"
+        method: "DELETE",
+        credentials: "same-origin",
+        headers: {
+          "Accept": "application/json"
+        }
       }
     );
 
     const responseText = await response.text();
 
     if (!response.ok) {
-      throw new Error(responseText || "Delete failed.");
+      throw new Error(
+        "HTTP " + response.status + ": " +
+        (responseText || "Delete failed.")
+      );
     }
 
-    await loadData();
+    const loaded = await loadData();
+
+    if (!loaded) {
+      alert("The entry was deleted, but the records could not be refreshed.");
+      return;
+    }
 
     alert("Entry successfully deleted!");
 
@@ -1188,7 +1396,108 @@ function render() {
 
   const filtered = data.filter(matchesSearch);
 
-  tbody.innerHTML = filtered.map((record, index) => `
+  tbody.innerHTML = filtered.map((record, index) => {
+    const recordId = getRecordId(record);
+
+    return `
+      <tr>
+        <td>${index + 1}</td>
+        <td>${escapeHTML(getDate(record))}</td>
+        <td><b>${escapeHTML(record.name || "")}</b></td>
+        <td>${escapeHTML(getPatientName(record))}</td>
+        <td>${escapeHTML(record.address || "")}</td>
+        <td>${escapeHTML(getEndorsedBy(record))}</td>
+        <td>${escapeHTML(record.type || "")}</td>
+        <td>${escapeHTML(getHospital(record))}</td>
+        <td>${peso(amountLGU(record))}</td>
+        <td>${peso(amountAsenso(record))}</td>
+        <td>${peso(amountHSO(record))}</td>
+        <td>${peso(amountPCSO(record))}</td>
+        <td class="no-print">
+          <button
+            type="button"
+            data-action="edit"
+            data-id="${escapeHTML(recordId)}"
+            title="Edit record">✏️</button>
+
+          <button
+            type="button"
+            data-action="delete"
+            data-id="${escapeHTML(recordId)}"
+            title="Delete record">🗑️</button>
+        </td>
+      </tr>
+    `;
+  }).join("") || `
+    <tr>
+      <td colspan="13" style="text-align:center;padding:20px;">
+        No records found.
+      </td>
+    </tr>
+  `;
+}
+
+// Dashboard action buttons.
+el("tbody").addEventListener("click", function(event) {
+  const button = event.target.closest("button[data-action]");
+
+  if (!button) return;
+
+  const id = button.dataset.id;
+
+  if (button.dataset.action === "edit") {
+    editEntry(id);
+  }
+
+  if (button.dataset.action === "delete") {
+    delEntry(id);
+  }
+});
+
+// ==============================
+// DAILY REPORT
+// ==============================
+
+function renderDaily() {
+  const dateInput = el("dailyDate");
+  const tbody = el("tbodyDaily");
+
+  if (!dateInput || !tbody) return;
+
+  if (!dateInput.value) {
+    const now = new Date();
+
+    dateInput.value =
+      now.getFullYear() + "-" +
+      String(now.getMonth() + 1).padStart(2, "0") + "-" +
+      String(now.getDate()).padStart(2, "0");
+  }
+
+  const selectedDate = dateInput.value;
+
+  const dailyList = data.filter(record => {
+    return getDate(record) === selectedDate;
+  });
+
+  dailyList.sort((a, b) =>
+    getDate(a).localeCompare(getDate(b))
+  );
+
+  let lguTotal = 0;
+  let asensoTotal = 0;
+  let hsoTotal = 0;
+  let pcsoTotal = 0;
+  let grandTotal = 0;
+
+  dailyList.forEach(record => {
+    lguTotal += amountLGU(record);
+    asensoTotal += amountAsenso(record);
+    hsoTotal += amountHSO(record);
+    pcsoTotal += amountPCSO(record);
+    grandTotal += totalAmount(record);
+  });
+
+  tbody.innerHTML = dailyList.map((record, index) => `
     <tr>
       <td>${index + 1}</td>
       <td>${escapeHTML(getDate(record))}</td>
@@ -1200,20 +1509,34 @@ function render() {
       <td>${escapeHTML(getHospital(record))}</td>
       <td>${peso(amountLGU(record))}</td>
       <td>${peso(amountAsenso(record))}</td>
-      <td>${peso(amountDSWD(record))}</td>
+      <td>${peso(amountHSO(record))}</td>
       <td>${peso(amountPCSO(record))}</td>
-      <td class="no-print">
-        <button onclick="editEntry('${escapeHTML(record.id)}')">✏️</button>
-        <button onclick="delEntry('${escapeHTML(record.id)}')">🗑️</button>
-      </td>
+      <td><strong>${peso(totalAmount(record))}</strong></td>
     </tr>
   `).join("") || `
     <tr>
-      <td colspan="13" style="text-align:center;padding:20px;">
-        No records found.
+      <td colspan="13" style="text-align:center;padding:18px;">
+        No records for this date.
       </td>
     </tr>
   `;
+
+  const displayDate = new Date(selectedDate + "T00:00:00");
+
+  el("dailySelectedDate").textContent =
+    displayDate.toLocaleDateString("en-PH", {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+
+  el("dailyCount").textContent = dailyList.length;
+  el("dailyCountSummary").textContent = dailyList.length;
+  el("dailyLGU").textContent = peso(lguTotal);
+  el("dailyAsenso").textContent = peso(asensoTotal);
+  el("dailyHSO").textContent = peso(hsoTotal);
+  el("dailyPCSO").textContent = peso(pcsoTotal);
+  el("dailyTotal").textContent = peso(grandTotal);
 }
 
 // ==============================
@@ -1248,14 +1571,14 @@ function renderMonthly() {
 
   let lguTotal = 0;
   let asensoTotal = 0;
-  let dswdTotal = 0;
+  let hsoTotal = 0;
   let pcsoTotal = 0;
   let grandTotal = 0;
 
   monthlyList.forEach(record => {
     lguTotal += amountLGU(record);
     asensoTotal += amountAsenso(record);
-    dswdTotal += amountDSWD(record);
+    hsoTotal += amountHSO(record);
     pcsoTotal += amountPCSO(record);
     grandTotal += totalAmount(record);
   });
@@ -1272,7 +1595,7 @@ function renderMonthly() {
       <td>${escapeHTML(getHospital(record))}</td>
       <td>${peso(amountLGU(record))}</td>
       <td>${peso(amountAsenso(record))}</td>
-      <td>${peso(amountDSWD(record))}</td>
+      <td>${peso(amountHSO(record))}</td>
       <td>${peso(amountPCSO(record))}</td>
     </tr>
   `).join("") || `
@@ -1286,7 +1609,7 @@ function renderMonthly() {
   el("monthlyCount").textContent = monthlyList.length;
   el("monthlyLGU").textContent = peso(lguTotal);
   el("monthlyAsenso").textContent = peso(asensoTotal);
-  el("monthlyDSWD").textContent = peso(dswdTotal);
+  el("monthlyHSO").textContent = peso(hsoTotal);
   el("monthlyPCSO").textContent = peso(pcsoTotal);
   el("monthlyTotal").textContent = peso(grandTotal);
 }
@@ -1313,6 +1636,13 @@ function getISOWeekStart(weekValue) {
   monday.setUTCDate(
     jan4.getUTCDate() - day + 1 + (week - 1) * 7
   );
+
+  const checkDate = new Date(monday);
+  checkDate.setUTCDate(checkDate.getUTCDate() + 3);
+
+  if (checkDate.getUTCFullYear() !== year) {
+    return null;
+  }
 
   return monday;
 }
@@ -1371,7 +1701,16 @@ function renderWeekly() {
 
   const weekStart = getISOWeekStart(weekInput.value);
 
-  if (!weekStart) return;
+  if (!weekStart) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="13" style="text-align:center;padding:18px;">
+          Invalid week selected.
+        </td>
+      </tr>
+    `;
+    return;
+  }
 
   const weekEnd = new Date(weekStart);
   weekEnd.setUTCDate(weekEnd.getUTCDate() + 6);
@@ -1399,14 +1738,14 @@ function renderWeekly() {
 
   let lguTotal = 0;
   let asensoTotal = 0;
-  let dswdTotal = 0;
+  let hsoTotal = 0;
   let pcsoTotal = 0;
   let grandTotal = 0;
 
   weeklyList.forEach(record => {
     lguTotal += amountLGU(record);
     asensoTotal += amountAsenso(record);
-    dswdTotal += amountDSWD(record);
+    hsoTotal += amountHSO(record);
     pcsoTotal += amountPCSO(record);
     grandTotal += totalAmount(record);
   });
@@ -1423,7 +1762,7 @@ function renderWeekly() {
       <td>${escapeHTML(getHospital(record))}</td>
       <td>${peso(amountLGU(record))}</td>
       <td>${peso(amountAsenso(record))}</td>
-      <td>${peso(amountDSWD(record))}</td>
+      <td>${peso(amountHSO(record))}</td>
       <td>${peso(amountPCSO(record))}</td>
       <td><strong>${peso(totalAmount(record))}</strong></td>
     </tr>
@@ -1438,7 +1777,7 @@ function renderWeekly() {
   el("weeklyCount").textContent = weeklyList.length;
   el("weeklyLGU").textContent = peso(lguTotal);
   el("weeklyAsenso").textContent = peso(asensoTotal);
-  el("weeklyDSWD").textContent = peso(dswdTotal);
+  el("weeklyHSO").textContent = peso(hsoTotal);
   el("weeklyPCSO").textContent = peso(pcsoTotal);
   el("weeklyTotal").textContent = peso(grandTotal);
 }
@@ -1448,19 +1787,16 @@ function renderWeekly() {
 // ==============================
 
 function printReport(report) {
-  if (report !== "monthly" && report !== "weekly") {
+  if (!["daily", "monthly", "weekly"].includes(report)) {
     return;
   }
 
-  if (report === "monthly") {
-    renderMonthly();
-  }
-
-  if (report === "weekly") {
-    renderWeekly();
-  }
+  if (report === "daily") renderDaily();
+  if (report === "monthly") renderMonthly();
+  if (report === "weekly") renderWeekly();
 
   document.body.classList.remove(
+    "print-daily",
     "print-monthly",
     "print-weekly"
   );
@@ -1472,6 +1808,7 @@ function printReport(report) {
 
 window.addEventListener("afterprint", function() {
   document.body.classList.remove(
+    "print-daily",
     "print-monthly",
     "print-weekly"
   );
@@ -1481,10 +1818,18 @@ window.addEventListener("afterprint", function() {
 // INITIALIZE SYSTEM
 // ==============================
 
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", async function() {
+  renderDaily();
   renderMonthly();
   renderWeekly();
-  loadData();
+
+  const loaded = await loadData();
+
+  if (!loaded) {
+    console.warn(
+      "HSO records were not loaded. Check server and Supabase configuration."
+    );
+  }
 });
 </script>
 

@@ -130,7 +130,8 @@ body {
 
 #dashboard table tbody td:nth-child(9),
 #dashboard table tbody td:nth-child(10),
-#dashboard table tbody td:nth-child(11) {
+#dashboard table tbody td:nth-child(11),
+#dashboard table tbody td:nth-child(12) {
   font-weight: 700;
   color: #A84713;
   text-align: right;
@@ -203,7 +204,7 @@ body {
 }
 
 /* =================================
-   MONTHLY REPORT - SEPARATE STYLE
+   MONTHLY REPORT
 ================================= */
 
 #monthly {
@@ -277,7 +278,7 @@ body {
 }
 
 /* =================================
-   WEEKLY REPORT - SEPARATE STYLE
+   WEEKLY REPORT
 ================================= */
 
 #weekly {
@@ -288,6 +289,7 @@ body {
   display: none !important;
 }
 
+#weekly .month-box,
 #weekly .weekly-box {
   width: 100%;
   padding: 25px;
@@ -297,15 +299,18 @@ body {
   box-shadow: 0 4px 15px rgba(70, 40, 20, .07);
 }
 
+#weekly .month-box h2,
 #weekly .weekly-box h2 {
   color: #A84713;
   margin-bottom: 20px;
 }
 
+#weekly .month-box h3,
 #weekly .weekly-box h3 {
   color: #9B4719;
 }
 
+#weekly .month-box input,
 #weekly .weekly-box input {
   display: block;
   padding: 10px;
@@ -315,11 +320,13 @@ body {
   margin: 10px 0 20px;
 }
 
+#weekly .month-box input:focus,
 #weekly .weekly-box input:focus {
   outline: none;
   border-color: #D96A20;
 }
 
+#weekly .table-container,
 #weekly .weekly-box .table-container {
   width: 100%;
   overflow-x: auto;
@@ -330,6 +337,7 @@ body {
   margin-top: 20px;
 }
 
+#weekly table,
 #weekly .weekly-box table {
   width: 100%;
   min-width: 1200px;
@@ -337,7 +345,7 @@ body {
   font-size: 13px;
 }
 
-#weekly .weekly-box table th {
+#weekly table th {
   background: #A84713 !important;
   color: white !important;
   padding: 12px 10px;
@@ -345,18 +353,18 @@ body {
   text-align: center;
 }
 
-#weekly .weekly-box table td {
+#weekly table td {
   padding: 10px;
   border-bottom: 1px solid #EDE1D7;
   text-align: center;
   white-space: nowrap;
 }
 
-#weekly .weekly-box table tbody tr:nth-child(even) {
+#weekly table tbody tr:nth-child(even) {
   background: #FFF0E4;
 }
 
-#weekly .weekly-box table tbody tr:hover {
+#weekly table tbody tr:hover {
   background: #FCE0CA;
 }
 
@@ -412,138 +420,224 @@ button {
   }
 
   #monthly .month-box,
+  #weekly .month-box,
   #weekly .weekly-box {
     padding: 15px;
   }
 }
 
 /* =================================
-   PRINT WEEKLY REPORT
+   UNIFIED REPORT PRINT SETTINGS
+   DAILY / MONTHLY / WEEKLY
 ================================= */
 
 @media print {
-  body * {
-    visibility: hidden;
+
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
   }
 
-  #weekly,
-  #weekly * {
-    visibility: visible;
-  }
-
-  #weekly {
-    display: block !important;
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
+  html,
+  body {
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
     background: white !important;
   }
 
-  #weekly .weekly-box {
-    box-shadow: none;
-    border: none;
-  }
-
-  #weekly button {
-    display: none !important;
-  }
-}
-
-/* =================================
-   PRINT MONTHLY REPORT
-================================= */
-
-@media print {
-  body.print-monthly * {
-    visibility: hidden;
-  }
-
-  body.print-monthly #monthly,
-  body.print-monthly #monthly * {
-    visibility: visible;
-  }
-
-  body.print-monthly #monthly {
-    display: block !important;
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-  }
-
-  body.print-monthly #monthly button {
-    display: none !important;
-  }
-}
-/* ==============================
-   WEEKLY REPORT COLORED PRINT
-============================== */
-
-@media print {
-
-  body.print-weekly #weekly table {
-    width: 100% !important;
-    border-collapse: collapse !important;
-    table-layout: fixed !important;
-    background: #fff !important;
-    color: #000 !important;
+  body {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+  }
+
+  /* HIDE EVERYTHING FIRST */
+  body * {
+    visibility: hidden !important;
+  }
+
+  /* SHOW ONLY THE SELECTED REPORT */
+  body.print-daily #daily,
+  body.print-daily #daily *,
+  body.print-monthly #monthly,
+  body.print-monthly #monthly *,
+  body.print-weekly #weekly,
+  body.print-weekly #weekly * {
+    visibility: visible !important;
+  }
+
+  /* REPORT POSITION */
+  body.print-daily #daily,
+  body.print-monthly #monthly,
+  body.print-weekly #weekly {
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  /* HIDE NAVIGATION AND BUTTONS */
+  .sidebar,
+  .no-print,
+  button,
+  #searchBox,
+  .report-filter input {
+    display: none !important;
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    display: block !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* REPORT BOX */
+  .month-box,
+  .weekly-box {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: white !important;
+  }
+
+  /* TABLE CONTAINER */
+  .table-container {
+    display: block !important;
+    width: 100% !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* TABLE */
+  table {
+    display: table !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    border-collapse: collapse !important;
+    table-layout: fixed !important;
+    background: white !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tbody {
+    display: table-row-group !important;
+  }
+
+  tr {
+    display: table-row !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  th,
+  td {
+    border: 1px solid black !important;
+    padding: 5px 3px !important;
+    color: black !important;
+    font-size: 8px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    line-height: 1.25 !important;
   }
 
   /* ORANGE TABLE HEADER */
-  body.print-weekly #weekly thead th {
-    background-color: #C85A12 !important;
-    color: #ffffff !important;
-    border: 1px solid #000 !important;
+  thead th {
+    background: #C85A12 !important;
+    color: white !important;
     font-weight: bold !important;
-    text-align: center !important;
-    vertical-align: middle !important;
-    padding: 6px 3px !important;
-    white-space: normal !important;
-    overflow-wrap: anywhere !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
-  /* TABLE CONTENT */
-  body.print-weekly #weekly tbody td {
-    background-color: #ffffff !important;
-    color: #000000 !important;
-    border: 1px solid #000000 !important;
-    padding: 5px 3px !important;
-    text-align: center !important;
-    vertical-align: middle !important;
-    white-space: normal !important;
-    overflow-wrap: anywhere !important;
-  }
-
-  /* ALTERNATE LIGHT ORANGE ROWS */
-  body.print-weekly #weekly tbody tr:nth-child(even) td {
-    background-color: #FFF1E6 !important;
+  /* ALTERNATE ROWS */
+  tbody tr:nth-child(even) td {
+    background: #FFF1E6 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
-  /* WEEKLY SUMMARY */
-  body.print-weekly #weekly .weekly-summary {
-    background-color: #FFF1E6 !important;
-    border: 2px solid #C85A12 !important;
-    color: #000000 !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-
-  body.print-weekly #weekly .weekly-summary * {
-    color: #000000 !important;
-    font-weight: bold !important;
-  }
-
+  /* REPORT HEADINGS */
+  body.print-daily #daily h2,
+  body.print-daily #daily h3,
+  body.print-monthly #monthly h2,
+  body.print-monthly #monthly h3,
   body.print-weekly #weekly h2,
   body.print-weekly #weekly h3 {
-    color: #000000 !important;
-    font-weight: bold !important;
+    text-align: center !important;
+    color: black !important;
   }
 
+  /* REPORT INFORMATION */
+  .report-info {
+    text-align: center !important;
+    color: black !important;
+  }
+
+  /* SUMMARY */
+  .report-summary,
+  .weekly-summary {
+    display: block !important;
+    margin-top: 18px !important;
+    padding: 15px !important;
+    background: #FFF1E6 !important;
+    border: 1px solid #C85A12 !important;
+    color: black !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .report-summary *,
+  .weekly-summary * {
+    color: black !important;
+  }
+
+  .report-summary .grand-total {
+    border-top: 1px solid #C85A12 !important;
+    padding-top: 10px !important;
+  }
+
+  /* DAILY REPORT */
+  body.print-daily #daily table {
+    font-size: 8px !important;
+  }
+
+  /* MONTHLY REPORT */
+  body.print-monthly #monthly table {
+    font-size: 8px !important;
+  }
+
+  /* WEEKLY REPORT */
+  body.print-weekly #weekly table {
+    font-size: 7px !important;
+  }
+
+  body.print-weekly #weekly th,
+  body.print-weekly #weekly td {
+    padding: 4px 2px !important;
+  }
+
+  body.print-weekly #weekly .weekly-summary {
+    width: 45% !important;
+    margin: 15px auto 0 !important;
+  }
 }
